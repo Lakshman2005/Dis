@@ -1,0 +1,536 @@
+{
+  "Fungal infection": {
+    "medicines": [
+      "Antifungal Cream",
+      "Fluconazole",
+      "Clotrimazole"
+    ],
+    "precautions": [
+      "Keep area dry",
+      "Avoid sharing items",
+      "Wear breathable clothing",
+      "Maintain hygiene"
+    ]
+  },
+  "Allergy": {
+    "medicines": [
+      "Antihistamines",
+      "Cetirizine",
+      "Loratadine"
+    ],
+    "precautions": [
+      "Avoid allergens",
+      "Use air purifiers",
+      "Wear mask outdoors",
+      "Keep windows closed in pollen season"
+    ]
+  },
+  "GERD": {
+    "medicines": [
+      "Antacids",
+      "Omeprazole",
+      "Pantoprazole"
+    ],
+    "precautions": [
+      "Eat small meals",
+      "Avoid spicy food",
+      "Do not lie down after eating",
+      "Elevate head while sleeping"
+    ]
+  },
+  "Chronic cholestasis": {
+    "medicines": [
+      "Ursodeoxycholic acid",
+      "Cholestyramine",
+      "Fat-soluble vitamins"
+    ],
+    "precautions": [
+      "Avoid alcohol",
+      "Low-fat diet",
+      "Regular liver function tests",
+      "Stay hydrated"
+    ]
+  },
+  "Drug Reaction": {
+    "medicines": [
+      "Stop causative drug",
+      "Antihistamines",
+      "Corticosteroids"
+    ],
+    "precautions": [
+      "Avoid the drug",
+      "Carry drug allergy card",
+      "Inform doctors",
+      "Monitor skin carefully"
+    ]
+  },
+  "Peptic ulcer disease": {
+    "medicines": [
+      "Omeprazole",
+      "Amoxicillin",
+      "Clarithromycin"
+    ],
+    "precautions": [
+      "Avoid spicy food",
+      "Quit smoking",
+      "Limit alcohol",
+      "Eat at regular intervals"
+    ]
+  },
+  "AIDS": {
+    "medicines": [
+      "Antiretroviral therapy (ART)",
+      "Cotrimoxazole",
+      "Fluconazole"
+    ],
+    "precautions": [
+      "Safe sex",
+      "Regular CD4 monitoring",
+      "Avoid infections",
+      "Nutritional support"
+    ]
+  },
+  "Diabetes": {
+    "medicines": [
+      "Metformin",
+      "Insulin",
+      "Glipizide"
+    ],
+    "precautions": [
+      "Monitor blood sugar",
+      "Low-sugar diet",
+      "Regular exercise",
+      "Medical check-ups"
+    ]
+  },
+  "Gastroenteritis": {
+    "medicines": [
+      "ORS",
+      "Loperamide",
+      "Probiotics"
+    ],
+    "precautions": [
+      "Stay hydrated",
+      "Eat bland food",
+      "Avoid dairy temporarily",
+      "Rest"
+    ]
+  },
+  "Bronchial Asthma": {
+    "medicines": [
+      "Salbutamol inhaler",
+      "Budesonide",
+      "Montelukast"
+    ],
+    "precautions": [
+      "Avoid triggers",
+      "Carry inhaler",
+      "Monitor peak flow",
+      "Avoid smoking"
+    ]
+  },
+  "Hypertension": {
+    "medicines": [
+      "Amlodipine",
+      "Lisinopril",
+      "Metoprolol"
+    ],
+    "precautions": [
+      "Reduce salt intake",
+      "Regular exercise",
+      "Avoid stress",
+      "Limit alcohol"
+    ]
+  },
+  "Migraine": {
+    "medicines": [
+      "Sumatriptan",
+      "Ibuprofen",
+      "Topiramate"
+    ],
+    "precautions": [
+      "Identify triggers",
+      "Regular sleep schedule",
+      "Stay hydrated",
+      "Manage stress"
+    ]
+  },
+  "Cervical spondylosis": {
+    "medicines": [
+      "Ibuprofen",
+      "Physiotherapy",
+      "Muscle relaxants"
+    ],
+    "precautions": [
+      "Neck exercises",
+      "Ergonomic workstation",
+      "Avoid prolonged screen time",
+      "Use cervical pillow"
+    ]
+  },
+  "Paralysis (brain hemorrhage)": {
+    "medicines": [
+      "Emergency hospitalization",
+      "Antihypertensives",
+      "Anticoagulants"
+    ],
+    "precautions": [
+      "Immediate emergency care",
+      "Control blood pressure",
+      "Physiotherapy post-recovery",
+      "Monitor neurological status"
+    ]
+  },
+  "Jaundice": {
+    "medicines": [
+      "Supportive care",
+      "Vitamin supplements",
+      "Liver-protective drugs"
+    ],
+    "precautions": [
+      "Avoid alcohol",
+      "Light digestible food",
+      "Rest completely",
+      "Stay hydrated"
+    ]
+  },
+  "Malaria": {
+    "medicines": [
+      "Chloroquine",
+      "Artemisinin",
+      "Doxycycline"
+    ],
+    "precautions": [
+      "Use mosquito repellent",
+      "Wear full sleeves",
+      "Sleep under bed nets",
+      "Eliminate standing water"
+    ]
+  },
+  "Chicken pox": {
+    "medicines": [
+      "Acyclovir",
+      "Calamine lotion",
+      "Paracetamol"
+    ],
+    "precautions": [
+      "Isolate patient",
+      "Avoid scratching",
+      "Keep nails short",
+      "Maintain hygiene"
+    ]
+  },
+  "Dengue": {
+    "medicines": [
+      "Paracetamol",
+      "IV Fluids",
+      "Electrolytes"
+    ],
+    "precautions": [
+      "Use mosquito repellent",
+      "Full-sleeve clothing",
+      "Eliminate standing water",
+      "Mosquito nets"
+    ]
+  },
+  "Typhoid": {
+    "medicines": [
+      "Ciprofloxacin",
+      "Azithromycin",
+      "Ceftriaxone"
+    ],
+    "precautions": [
+      "Boil drinking water",
+      "Avoid raw vegetables",
+      "Get vaccinated",
+      "Hand hygiene"
+    ]
+  },
+  "hepatitis A": {
+    "medicines": [
+      "Supportive care",
+      "Rest",
+      "Vitamin K"
+    ],
+    "precautions": [
+      "Avoid alcohol",
+      "Safe food and water",
+      "Vaccination",
+      "Hand hygiene"
+    ]
+  },
+  "Hepatitis B": {
+    "medicines": [
+      "Tenofovir",
+      "Entecavir",
+      "Interferon alpha"
+    ],
+    "precautions": [
+      "Vaccination",
+      "Safe sex",
+      "Avoid sharing needles",
+      "Regular monitoring"
+    ]
+  },
+  "Hepatitis C": {
+    "medicines": [
+      "Sofosbuvir",
+      "Ribavirin",
+      "Daclatasvir"
+    ],
+    "precautions": [
+      "Avoid sharing needles",
+      "Safe sex",
+      "No alcohol",
+      "Regular liver monitoring"
+    ]
+  },
+  "Hepatitis D": {
+    "medicines": [
+      "Interferon alpha",
+      "Supportive care",
+      "Hepatitis B vaccine"
+    ],
+    "precautions": [
+      "Vaccination against Hep B",
+      "Avoid sharing needles",
+      "Regular monitoring",
+      "Avoid alcohol"
+    ]
+  },
+  "Hepatitis E": {
+    "medicines": [
+      "Rest",
+      "Oral rehydration",
+      "Ribavirin (severe cases)"
+    ],
+    "precautions": [
+      "Safe drinking water",
+      "Hand hygiene",
+      "Avoid raw food",
+      "No alcohol"
+    ]
+  },
+  "Alcoholic hepatitis": {
+    "medicines": [
+      "Prednisolone",
+      "Pentoxifylline",
+      "Nutritional support"
+    ],
+    "precautions": [
+      "Stop alcohol completely",
+      "Nutritional therapy",
+      "Regular liver monitoring",
+      "Vaccination for Hep A/B"
+    ]
+  },
+  "Tuberculosis": {
+    "medicines": [
+      "Isoniazid",
+      "Rifampicin",
+      "Pyrazinamide",
+      "Ethambutol"
+    ],
+    "precautions": [
+      "Complete full course",
+      "Wear mask",
+      "Ventilate rooms",
+      "Regular sputum tests"
+    ]
+  },
+  "Common Cold": {
+    "medicines": [
+      "Paracetamol",
+      "Antihistamines",
+      "Decongestants"
+    ],
+    "precautions": [
+      "Rest adequately",
+      "Stay hydrated",
+      "Avoid cold drinks",
+      "Steam inhalation"
+    ]
+  },
+  "Pneumonia": {
+    "medicines": [
+      "Amoxicillin",
+      "Azithromycin",
+      "Levofloxacin"
+    ],
+    "precautions": [
+      "Get vaccinated",
+      "Avoid smoking",
+      "Wash hands frequently",
+      "Rest adequately"
+    ]
+  },
+  "Dimorphic hemmorhoids": {
+    "medicines": [
+      "Lactulose",
+      "Hydrocortisone cream",
+      "Sitz baths"
+    ],
+    "precautions": [
+      "High-fiber diet",
+      "Adequate water intake",
+      "Avoid straining",
+      "Regular exercise"
+    ]
+  },
+  "Heart attack": {
+    "medicines": [
+      "Aspirin",
+      "Nitroglycerin",
+      "Beta-blockers"
+    ],
+    "precautions": [
+      "Immediate emergency care",
+      "Cardiac rehabilitation",
+      "Low-fat diet",
+      "Regular cardiac monitoring"
+    ]
+  },
+  "Varicose veins": {
+    "medicines": [
+      "Compression stockings",
+      "Sclerotherapy",
+      "Venotonics"
+    ],
+    "precautions": [
+      "Elevate legs",
+      "Avoid prolonged standing",
+      "Regular walking",
+      "Maintain healthy weight"
+    ]
+  },
+  "Hypothyroidism": {
+    "medicines": [
+      "Levothyroxine",
+      "Iodine supplements",
+      "Selenium"
+    ],
+    "precautions": [
+      "Regular thyroid tests",
+      "Balanced diet",
+      "Adequate sleep",
+      "Monitor weight"
+    ]
+  },
+  "Hyperthyroidism": {
+    "medicines": [
+      "Methimazole",
+      "Propranolol",
+      "Radioiodine therapy"
+    ],
+    "precautions": [
+      "Avoid iodine-rich food",
+      "Reduce stress",
+      "Regular thyroid function tests",
+      "Avoid caffeine"
+    ]
+  },
+  "Hypoglycemia": {
+    "medicines": [
+      "Glucose tablets",
+      "Glucagon injection",
+      "Dextrose IV"
+    ],
+    "precautions": [
+      "Eat regular meals",
+      "Carry glucose tablets",
+      "Monitor blood sugar",
+      "Avoid skipping meals"
+    ]
+  },
+  "Osteoarthritis": {
+    "medicines": [
+      "Ibuprofen",
+      "Glucosamine",
+      "Topical diclofenac"
+    ],
+    "precautions": [
+      "Maintain healthy weight",
+      "Low-impact exercise",
+      "Hot/cold therapy",
+      "Physiotherapy"
+    ]
+  },
+  "Arthritis": {
+    "medicines": [
+      "Ibuprofen",
+      "Naproxen",
+      "Methotrexate"
+    ],
+    "precautions": [
+      "Gentle exercise",
+      "Maintain healthy weight",
+      "Hot/cold compress",
+      "Physiotherapy"
+    ]
+  },
+  "(Vertigo) Paroymsal Positional Vertigo": {
+    "medicines": [
+      "Meclizine",
+      "Betahistine",
+      "Vestibular exercises"
+    ],
+    "precautions": [
+      "Epley maneuver",
+      "Avoid sudden head movements",
+      "Sleep with head elevated",
+      "Fall prevention measures"
+    ]
+  },
+  "Acne": {
+    "medicines": [
+      "Benzoyl peroxide",
+      "Tretinoin",
+      "Clindamycin"
+    ],
+    "precautions": [
+      "Cleanse face twice daily",
+      "Avoid touching face",
+      "Non-comedogenic products",
+      "Hydrate adequately"
+    ]
+  },
+  "Urinary tract infection": {
+    "medicines": [
+      "Trimethoprim",
+      "Nitrofurantoin",
+      "Ciprofloxacin"
+    ],
+    "precautions": [
+      "Drink plenty of water",
+      "Urinate frequently",
+      "Maintain genital hygiene",
+      "Avoid holding urine"
+    ]
+  },
+  "Psoriasis": {
+    "medicines": [
+      "Topical corticosteroids",
+      "Methotrexate",
+      "Biologics"
+    ],
+    "precautions": [
+      "Moisturise regularly",
+      "Avoid triggers",
+      "Use mild soaps",
+      "Manage stress"
+    ]
+  },
+  "Impetigo": {
+    "medicines": [
+      "Mupirocin ointment",
+      "Oral antibiotics",
+      "Fusidic acid"
+    ],
+    "precautions": [
+      "Keep sores covered",
+      "Do not share towels",
+      "Wash hands frequently",
+      "Avoid close contact"
+    ]
+  }
+}

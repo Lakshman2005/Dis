@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Symptom Checker — HealthBot AI</title>
+  <meta name="description" content="AI-powered symptom checker. Select symptoms, our Flask backend predicts the disease using trained ML models."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><span class="pulse-dot"></span> HealthBot AI</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html">Features</a><a href="checker.html">Symptom Checker</a>
+    <a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <span id="apiBadge" style="font-size:0.75rem;font-weight:600;">🔄 Checking API…</span>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <a href="checker.html"><button class="btn-nav">Try Now →</button></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page">
+  <section class="section" style="background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(0,212,170,0.12) 0%,transparent 70%),var(--bg-primary);">
+    <div class="section-inner">
+      <div class="section-header center" style="margin-bottom:2rem;">
+        <div class="section-label">POST /api/predict</div>
+        <h1 class="section-title">AI Symptom Checker</h1>
+        <p class="section-sub" style="margin:0 auto;">Symptoms are fetched live from the Flask API. Your selection is sent as JSON — the backend runs NLP normalisation + dual-model inference and returns a full diagnostic JSON response.</p>
+      </div>
+
+      <div class="checker-wrap">
+        <!-- SEARCH -->
+        <div class="symptom-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="symptomSearch" placeholder="Search symptoms loaded from /api/symptoms…"/>
+        </div>
+
+        <!-- SELECTED CHIPS -->
+        <div class="selected-symptoms">
+          <div class="selected-label">Selected (<span id="selectedCount">0</span>) — minimum 2 required</div>
+          <div class="selected-list" id="selectedList"></div>
+        </div>
+
+        <!-- SYMPTOM TAGS -->
+        <div class="symptom-grid" id="symptomGrid">
+          <p style="color:var(--text-secondary);font-size:0.85rem;padding:8px;">Fetching from backend…</p>
+        </div>
+
+        <!-- ACTIONS -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1rem;">
+          <button class="btn-primary" id="predictBtn" disabled>🧠 Analyse via API</button>
+          <button class="btn-outline" id="resetBtn">↺ Reset</button>
+        </div>
+
+        <!-- LOADER -->
+        <div id="loaderSection" style="display:none;margin-top:2rem;">
+          <div class="loader-wrap">
+            <div class="loader"></div>
+            <p class="loader-text">Sending to Flask → NLP pipeline → Dual-model inference…</p>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div id="resultSection" style="display:none;margin-top:2rem;">
+          <div class="result-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+              <span style="font-size:1.5rem;">🩺</span>
+              <div class="result-disease" id="resultDisease"></div>
+            </div>
+            <span class="result-conf" id="resultConf"></span>
+
+            <!-- Model comparison -->
+            <div id="altModels" style="margin-bottom:1rem;"></div>
+
+            <div id="symptomsMatched" style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:1rem;"></div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.2rem;">
+              <div>
+                <div class="result-section-title">💊 Recommended Medicines</div>
+                <ul class="medicine-list" id="medList"></ul>
+              </div>
+              <div>
+                <div class="result-section-title">✅ Precautions</div>
+                <ul class="precaution-list" id="precList"></ul>
+              </div>
+            </div>
+
+            <div style="background:var(--bg-secondary);border-radius:var(--radius-sm);padding:10px 14px;font-size:0.85rem;margin-bottom:1rem;">
+              <strong>Key influencing symptoms (by feature importance):</strong>
+              <span id="importantSymptoms" style="color:var(--accent);"></span>
+            </div>
+
+            <div class="disclaimer">
+              ⚠️ This is a preliminary AI assessment for informational and educational purposes only. It does not constitute medical advice. Consult a qualified physician before taking any medication.
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:1.2rem;flex-wrap:wrap;">
+              <a href="dashboard.html"><button class="btn-primary">📊 View Performance Dashboard</button></a>
+              <button class="btn-outline" id="resetBtn2">Check Again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <span>HealthBot AI</span> — Backend: Flask · Models: Decision Tree + SVC · NLP: NLTK</p>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/checker.js"></script>
+<script>
+  document.getElementById('resetBtn2').addEventListener('click', () => {
+    document.getElementById('resetBtn').click();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthBot AI — Intelligent Disease Detection & Medicine Recommendation</title>
+  <meta name="description" content="AI-powered health bot using NLP and machine learning for disease detection and medicine recommendation."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><span class="pulse-dot"></span> HealthBot AI</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html">Features</a><a href="checker.html">Symptom Checker</a>
+    <a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <span id="apiBadge" style="font-size:0.75rem;font-weight:600;transition:color 0.3s;">🔄 Checking API…</span>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <a href="checker.html"><button class="btn-nav">Try Now →</button></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🧬 Powered by NLP + Machine Learning</div>
+      <h1>Detect Disease.<br/>Get <span class="gradient-text">AI-Driven</span><br/>Medicine Guidance.</h1>
+      <p>Type your symptoms in plain language. Our Flask backend runs them through real Decision Tree and SVC models — trained on 41 disease classes and 132 symptom features — to deliver instant, accurate health insights.</p>
+      <div class="hero-btns">
+        <a href="checker.html"><button class="btn-primary">🩺 Check My Symptoms</button></a>
+        <a href="about.html"><button class="btn-outline">How It Works</button></a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="value" data-target="96.2" data-suffix="%">0%</div><div class="label">SVC Accuracy</div></div>
+        <div class="hero-stat"><div class="value" data-target="41">0</div><div class="label">Disease Classes</div></div>
+        <div class="hero-stat"><div class="value" data-target="132">0</div><div class="label">Symptom Features</div></div>
+        <div class="hero-stat"><div class="value" data-target="6150">0</div><div class="label">Training Records</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">System Architecture</div>
+        <h2 class="section-title">Full-Stack Backend + Frontend</h2>
+        <p class="section-sub">This platform separates concerns cleanly: a Python/Flask REST API handles all ML inference while the HTML/JS frontend communicates over HTTP.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="card-icon">🌐</div>
+          <h3>Frontend (HTML/CSS/JS)</h3>
+          <p>Responsive UI served as static files. Communicates with the backend via <code style="color:var(--accent);font-size:0.85em;">fetch()</code> API calls. Works independently with graceful offline fallback.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">⚙️</div>
+          <h3>Backend (Flask REST API)</h3>
+          <p>Python Flask server on <code style="color:var(--accent);font-size:0.85em;">localhost:5000</code>. Exposes <code style="color:var(--accent);font-size:0.85em;">/api/predict</code>, <code style="color:var(--accent);font-size:0.85em;">/api/symptoms</code>, <code style="color:var(--accent);font-size:0.85em;">/api/metrics</code>. CORS-enabled for browser access.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🧠</div>
+          <h3>ML Models (scikit-learn)</h3>
+          <p>Decision Tree (92.5%) and SVC/RBF (96.2%) trained with NLTK-preprocessed symptom vectors. Saved as <code style="color:var(--accent);font-size:0.85em;">.pkl</code> files, loaded at server startup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="two-col">
+        <div class="reveal">
+          <div class="section-label">How It Works</div>
+          <h2 class="section-title">Three Steps to a Health Insight</h2>
+          <ul style="display:flex;flex-direction:column;gap:14px;margin-top:1rem;">
+            <li style="display:flex;gap:12px;align-items:start;">
+              <span style="background:var(--accent-glow);border:1px solid var(--accent);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);flex-shrink:0;">1</span>
+              <span style="color:var(--text-secondary);line-height:1.6;"><strong style="color:var(--text-primary);">Select Symptoms</strong> — Choose from 132 real symptom features loaded live from the Flask API.</span>
+            </li>
+            <li style="display:flex;gap:12px;align-items:start;">
+              <span style="background:var(--accent-glow);border:1px solid var(--accent);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);flex-shrink:0;">2</span>
+              <span style="color:var(--text-secondary);line-height:1.6;"><strong style="color:var(--text-primary);">AI Inference</strong> — The backend NLP-normalises your input, builds a feature vector, and runs both models. The higher-confidence result wins.</span>
+            </li>
+            <li style="display:flex;gap:12px;align-items:start;">
+              <span style="background:var(--accent-glow);border:1px solid var(--accent);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);flex-shrink:0;">3</span>
+              <span style="color:var(--text-secondary);line-height:1.6;"><strong style="color:var(--text-primary);">Get Recommendations</strong> — Disease label, confidence, medicines, precautions, and feature importance all returned as JSON.</span>
+            </li>
+          </ul>
+          <br/>
+          <a href="checker.html"><button class="btn-primary">🩺 Try the Symptom Checker</button></a>
+        </div>
+        <div class="reveal">
+          <div class="arch-box">
+            <p style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px;">API Flow</p>
+            <div class="arch-flow">
+              <div class="arch-node">Browser → POST /api/predict</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node">Flask receives { symptoms: [...] }</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node">NLTK: tokenise → lemmatise → vectorise</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node">DT predict + SVC predict → pick best</div>
+              <div class="arch-arrow">↓</div>
+              <div class="arch-node">JSON response: disease + medicines + features</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" style="padding-top:2rem;padding-bottom:2rem;">
+    <div class="section-inner">
+      <div class="disclaimer reveal">
+        ⚠️ <strong>Medical Disclaimer:</strong> HealthBot AI provides preliminary AI-generated guidance for educational purposes only. It does not substitute professional medical diagnosis or treatment.
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <span>HealthBot AI</span> — Mohan Babu University · Flask Backend + HTML/JS Frontend</p>
+  </footer>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

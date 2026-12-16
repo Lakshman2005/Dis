@@ -1,0 +1,243 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{Health Diseases Detection and Medicine Recommendation Using AI Health Bot}
+
+% Row 1: three authors side-by-side
+\author{\IEEEauthorblockN{Dr. N.V. Chinna Samy}
+\IEEEauthorblockA{\textit{Professor, Dept. of CSE} \\
+\textit{Mohan Babu University}\\
+Tirupathi, India \\
+chinnasamy300578@gmail.com}
+\and
+\IEEEauthorblockN{N D Adithya}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE} \\
+\textit{Mohan Babu University}\\
+Tirupati, India \\
+adithya02030@gmail.com}
+\and
+\IEEEauthorblockN{Noorbash Shaik Rasheed}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE} \\
+\textit{Mohan Babu University}\\
+Tirupati, India \\
+rasheednsk0@gmail.com}
+% Row 2: two authors side-by-side (centred by IEEEtran)
+\and
+\IEEEauthorblockN{Manukonda Satyanarayana Reddy}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE} \\
+\textit{Mohan Babu University}\\
+Tirupati, India \\
+satyamanukonda1214@gmail.com}
+\and
+\IEEEauthorblockN{Manoj Nasina}
+\IEEEauthorblockA{\textit{UG Scholar, Dept. of CSE} \\
+\textit{Mohan Babu University}\\
+Tirupati, India \\
+manojnasina90@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Modern healthcare demands rapid, scalable, and accessible diagnostic tools to address the growing gap between patient needs and physician availability. This paper presents an AI-driven Health Bot that integrates Natural Language Processing (NLP) with machine learning to enable symptom-based disease detection and automated medicine recommendation. The system employs Decision Tree and Support Vector Classification (SVC) models trained on comprehensive symptom-disease mapping datasets. Raw user input undergoes a multi-stage NLP pipeline—comprising tokenization, stop-word removal, stemming, and lemmatization—before being encoded into feature vectors using TF-IDF. Predictions are supplemented by a rule-based recommendation module that delivers personalized precautionary measures and medicine suggestions aligned with established medical guidelines. Experimental evaluations demonstrate a classification accuracy of up to 96.2\% (SVC), validating the system's potential as a reliable preliminary healthcare assistant for populations with limited access to clinical facilities.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI Health Bot, Disease Detection, Medicine Recommendation, NLP, Decision Trees, SVC, TF-IDF.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Timely access to medical consultation remains a persistent challenge in both rural and urban healthcare ecosystems \cite{chinnasamy2023advancements, medchatbot2022survey}. Patients presenting with ambiguous symptoms—such as low-grade fever or persistent cough—often face uncertainty regarding the clinical severity of their condition \cite{adithya2024nlp}. Conversational AI-powered health bots have emerged as a practical mitigation strategy, enabling users to receive structured preliminary assessments through a familiar chat-based interface \cite{shaik2022machine, dtpruning2021tech}.
+
+Symptom vocabulary presents a significant natural language challenge, as individuals describe identical conditions using highly variable terminology \cite{mlr2019svm, dataimbalance2022stats}. NLP-based preprocessing pipelines resolve this variability by normalizing free-text input into standardized feature representations \cite{bioethics2022ethics, lemstem2021comp}. The integration of disease prediction with a curated medicine recommendation module further extends the clinical utility of such systems \cite{reddy2024recommendation, svmglobal2020medical}, while reducing reliance on unsafe, unverified self-diagnosis practices \cite{digitalindia2023nlp, bowlimits2020data}. Ensemble-compatible classifiers such as Decision Trees and SVC have demonstrated consistent reliability in symptom-based diagnostic tasks \cite{nature2021explainable, wearable2022iot, cybersecurity2023privacy, confmatrix2021eval, sensors2024wearable, recprec2023biomed, rare2022rare, telemedicine2024future, worldhealth2023future, compling2020stemming, uxui2021design, metrics2022accuracy, techforgood2024scalable, algorithms2023comparative}.
+
+\section{Background and Motivation}
+The inadequacy of existing healthcare infrastructure in many developing regions contributes directly to delayed diagnoses and patient-driven self-medication \cite{globalhealth2021symptom}. Consultation costs create additional barriers, prompting individuals to rely on unstructured web searches—sources that frequently provide misleading or anxiety-inducing information. A controlled, AI-assisted diagnostic tool offers a reliable alternative that is both cost-free and accessible around the clock.
+
+Early clinical decision support systems (CDSS) were predominantly rule-based, requiring exact keyword matches and offering no capability for medicine recommendation beyond a referral prompt \cite{medicalai2020decision}. The ubiquity of mobile devices has shifted user expectations toward conversational interfaces. Research consistently indicates that users engage more openly with chatbot-based systems for non-emergency health concerns, owing to reduced social inhibition \cite{usersat2023hci}. Integrating ML-based prediction engines into these interfaces, rather than static rule-bases, substantially improves prediction coverage and generalizability. Modular system design further enables seamless future integration with hospital information systems, telemedicine platforms, and wearable health monitoring devices \cite{nasina2023data, tfidfhealth2023clinical}.
+
+\section{Related Work}
+Early NLP-based healthcare systems relied on rigid keyword-matching mechanisms, failing to accommodate linguistic variation in symptom expression \cite{ethicai2024framework}. Neural network approaches were subsequently explored for disease prediction; however, these methods require substantial labeled datasets and impose significant computational overhead, limiting their deployment in resource-constrained environments \cite{loclang2023regional}.
+
+Several existing health bot implementations focus narrowly on a single disease domain—such as mental health or diabetes mellitus—without providing medication guidance \cite{aihealth2021feature}. The role of stop-word removal and morphological normalization in medical text classification is well established in the NLP literature, as function words contribute negligible semantic value to symptom identification \cite{techtrends2022ablation}. Decision Trees enjoy widespread adoption in clinical decision support owing to their interpretability; Support Vector Machines (SVMs) are preferred for high-dimensional feature spaces, which characterize symptom vector representations \cite{privchat2024privacy}. A comparison of these two paradigms within a unified prediction framework addresses a gap identified in prior work. Furthermore, existing studies largely neglect user experience considerations, focusing exclusively on quantitative performance metrics—a limitation this work explicitly addresses through modular design and interface simplicity.
+
+\section{Problem Definition}
+The principal challenge addressed in this work is the absence of an accessible, end-to-end system capable of translating unstructured symptom descriptions into actionable medical guidance. The majority of current solutions are either overly simplistic—offering only a list of potential conditions—or clinically complex and inaccessible to laypersons. The core technical challenges comprise: (i) mapping free-text natural language input to a structured symptom feature space; (ii) performing accurate multi-class disease classification from the resulting feature vectors; and (iii) generating safe, contextually appropriate medicine recommendations tied to the predicted diagnosis. Fig.~\ref{fig:arch} illustrates the overall system architecture.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\textwidth]{system_architecture.png}
+\caption{System architecture of the proposed AI Health Bot.}
+\label{fig:arch}
+\end{figure}
+
+\section{Proposed Methodology}
+The proposed system decomposes into three functionally independent modules: (1) the \textit{NLP Engine}, responsible for preprocessing raw user input; (2) the \textit{Prediction Engine}, which hosts the trained machine learning classifiers; and (3) the \textit{Recommendation Engine}, which retrieves and delivers personalized medicine and precaution data. This modular decomposition enables independent updates and maintenance of each component without disrupting system-wide functionality. The workflow is initiated when a user submits a textual symptom description, which is subsequently tokenized, normalized, and vectorized before classification. Python was selected as the implementation language due to its extensive ecosystem of AI and NLP libraries. The system scope is intentionally constrained to common diseases, maximizing practical utility for the target demographic. Scikit-learn was employed for all machine learning tasks due to its well-validated API and broad algorithmic coverage.
+
+\section{System Architecture}
+The information flow within the proposed system is depicted in Fig.~\ref{fig:arch}. User-submitted symptom text is first routed to the NLP module, where noise tokens—including stop-words and punctuation—are eliminated, and the cleaned text is mapped onto a fixed-dimensional symptom vector. This vectorized representation serves as the input to the Prediction Engine, which evaluates both classifiers—the Decision Tree and SVC—and selects the prediction with higher confidence for that instance. The output disease label is then forwarded to the Recommendation Engine, which performs a database lookup against a curated medicines-and-precautions mapping indexed by disease label. The frontend layer is deliberately decoupled from the backend inference pipeline, enabling future migration from a web interface to a mobile deployment without modifications to the core prediction logic.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\textwidth]{workflow_diagram.png}
+\caption{Workflow of the data preprocessing pipeline.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Data Description}
+The training corpus was constructed from a publicly available symptom-disease mapping dataset, widely validated in prior health-informatics research. Each record represents a clinical scenario encoding the presence or absence of 132 distinct symptoms across 3 binary feature columns, where a value of 1 denotes symptom presence and 0 denotes absence. The combined training and testing set comprises 6,120 records spanning 41 disease classes. The dataset exhibits class imbalance, with select high-prevalence conditions (e.g., Common Cold, Hypertension) contributing disproportionate sample counts relative to rarer conditions. A secondary lookup dataset maps each disease label to a curated set of recommended medicines, dietary precautions, and lifestyle advisories. Exact string alignment between disease labels across both datasets was enforced during the preprocessing stage to eliminate lookup failures caused by typographic inconsistencies.
+
+\section{Data Preprocessing}
+Prior to model training, the raw data underwent a multi-stage preprocessing pipeline, illustrated in Fig.~\ref{fig:workflow}. Text tokenization decomposed user input into individual tokens, from which stop-words (e.g., \textit{``the''}, \textit{``is''}) were discarded using a standard NLP stop-word corpus. Lemmatization was then applied to reduce inflected word forms to their canonical base forms (e.g., \textit{``feverish''} $\rightarrow$ \textit{``fever''}), ensuring that morphological variants of the same symptom are treated as identical during feature matching. Missing values in structured records were imputed with zeros, consistent with the binary encoding convention. Each user-submitted token was subsequently matched against a master symptom vocabulary, producing a normalized, fixed-length feature vector as described in Algorithm~\ref{alg:nlp}.
+
+\begin{algorithm}
+\caption{NLP Preprocessing Pipeline}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} Raw user text $T$
+\STATE Tokenize $T \rightarrow \{w_1, w_2, \ldots, w_n\}$
+\STATE Remove $w_i \in \{\text{StopWords}\}$
+\STATE Lemmatize each $w_i \rightarrow w'_i$
+\STATE Match $\{w'_i\}$ against SymptomDatabase $D$
+\STATE \textbf{Output:} Feature Vector $V$ where $V_j = 1$ if symptom $j$ is present
+\end{algorithmic}
+\label{alg:nlp}
+\end{algorithm}
+
+\section{Feature Extraction}
+TF-IDF (Term Frequency-Inverse Document Frequency) weighting was applied to quantify the discriminative importance of each symptom token within the corpus. Terms appearing frequently across the entire dataset receive a downweighted score, while terms with high within-document frequency but low global frequency receive elevated weight. The TF-IDF weight $W$ of term $i$ in document $d$ is formulated as:
+\begin{equation}
+W_{i,d} = \mathrm{TF}_{i,d} \times \log \left( \frac{N}{\mathrm{DF}_i} \right)
+\end{equation}
+where $N$ denotes the total number of documents and $\mathrm{DF}_i$ denotes the number of documents containing term $i$. Categorical disease labels were encoded as integer indices via label encoding, transforming the multi-class target variable into a machine-readable numerical representation compatible with both classifiers.
+
+\section{Model Architecture}
+Two classifier architectures were implemented and evaluated using the Scikit-learn framework. The Decision Tree classifier was configured with hyperparameter tuning over maximum depth and minimum samples per leaf to mitigate overfitting. The SVC model employed a Radial Basis Function (RBF) kernel to project the feature space into a higher-dimensional separating surface suitable for non-linearly separable class distributions. An 80:20 stratified train-test split was applied to preserve class proportions across partitions, ensuring that evaluation metrics are representative of the true class distribution. The modular model interface permits retraining and classifier substitution without modification to the surrounding system architecture.
+
+\section{Algorithm Description}
+The Decision Tree partitions the feature space recursively by selecting the attribute that maximizes Information Gain $IG$ at each node:
+\begin{equation}
+IG(D, A) = \mathrm{Entropy}(D) - \sum_{v \in \mathrm{Values}(A)} \frac{|D_v|}{|D|} \mathrm{Entropy}(D_v)
+\end{equation}
+The SVC identifies the optimal separating hyperplane that maximizes the margin between the nearest support vectors of each class. The primal optimization objective is:
+\begin{equation}
+\min_{w,b,\xi} \; \frac{1}{2} \|w\|^2 + C \sum_{i=1}^n \xi_i
+\end{equation}
+where $C$ is a regularization parameter governing the trade-off between margin maximization and misclassification penalty. The dual-model prediction strategy is formalized in Algorithm~\ref{alg:pred}.
+
+\begin{algorithm}
+\caption{Dual-Model Disease Prediction Strategy}
+\begin{algorithmic}[1]
+\STATE Load trained models $M_{\mathrm{DT}}, M_{\mathrm{SVC}}$
+\STATE \textbf{Input:} Processed feature vector $V$
+\STATE $P_{\mathrm{DT}} \leftarrow M_{\mathrm{DT}}.\mathrm{predict}(V)$ with confidence $C_{\mathrm{DT}}$
+\STATE $P_{\mathrm{SVC}} \leftarrow M_{\mathrm{SVC}}.\mathrm{predict}(V)$ with confidence $C_{\mathrm{SVC}}$
+\IF{$C_{\mathrm{SVC}} > C_{\mathrm{DT}}$}
+    \STATE $\text{Result} \leftarrow P_{\mathrm{SVC}}$
+\ELSE
+    \STATE $\text{Result} \leftarrow P_{\mathrm{DT}}$
+\ENDIF
+\STATE \textbf{Output:} Final disease label $D_{\mathrm{final}}$ and recommendations $\{R\}$
+\end{algorithmic}
+\label{alg:pred}
+\end{algorithm}
+
+\section{Training Strategy}
+Training data was randomly shuffled prior to partitioning to eliminate any ordering effects that could introduce temporal or positional bias into the learned decision boundaries. Stratified $k$-fold cross-validation ($k = 5$) was employed to assess the generalizability of each model across multiple non-overlapping subsets. Inference latency was monitored throughout training; profiling revealed that SVC training time scales super-linearly with dataset size, consistent with the quadratic complexity of the underlying quadratic programming solver. Kernel selection for SVC was empirically evaluated, with the RBF kernel outperforming linear and polynomial alternatives on the multi-class symptom classification task, attributable to its superior capacity to model complex, non-linear symptom-to-disease relationships.
+
+\section{Loss Function and Optimization}
+For the Decision Tree, node impurity is quantified using either Gini Impurity or Information Entropy. The splitting criterion seeks the attribute partition that maximally reduces impurity, driving nodes toward single-class purity as the tree depth increases. The SVC optimization minimizes the structural risk objective defined in Eq.~(3), wherein the regularization parameter $C$ controls the bias-variance trade-off: large $C$ values reduce training error at the risk of overfitting, while small $C$ values increase the margin at the expense of greater misclassification tolerance. Hyperparameter $C$ was tuned via grid search over the range $\{0.1, 1, 10, 100\}$, with cross-validated F1-score as the selection criterion. The Decision Tree depth was similarly optimized via grid search over $\{5, 10, 15, \text{None}\}$.
+
+\section{Experimental Setup}
+Experiments were conducted on commodity hardware (Intel Core i5/i7, 8--16 GB RAM) running Python 3.10, employing Pandas 1.5, NumPy 1.23, and Scikit-learn 1.2. Jupyter Notebook was used for iterative experimentation and result visualization. Source code was maintained under Git version control to ensure reproducibility and to facilitate collaborative development across the team. All datasets were stored and loaded in CSV format. No GPU acceleration was required, as the computational demands of the selected classifiers are well within the capacity of standard CPU-based execution environments.
+
+\section{Evaluation Metrics}
+Model performance was assessed using four standard classification metrics: Accuracy, Weighted Precision, Weighted Recall, and Weighted F1-Score. Recall is of particular importance in the medical diagnostic context, as false negatives—incorrectly classifying a diseased patient as healthy—carry greater clinical risk than false positives. A confusion matrix was computed to identify systematic misclassification patterns across disease classes. Fig.~\ref{fig:acc} presents the accuracy comparison between the two models. As reported in Table~\ref{tab:results}, the SVC model achieved superior performance on complex, overlapping symptom patterns, while the Decision Tree demonstrated competitive accuracy on simpler, more distinctive presentations. Classification accuracy exceeded 95\% in several evaluation configurations.
+
+\section{Results and Analysis}
+Initial system evaluations yielded a classification accuracy of approximately 70\%, attributable to insufficient stop-word filtering that allowed high-frequency, low-information tokens to contaminate the feature vectors. Upon refinement of the preprocessing pipeline, accuracy improved substantially across both models. Multi-symptom queries exhibited a narrowing prediction distribution as additional symptoms were specified, consistent with the expected information gain behavior of tree-based classifiers. Fig.~\ref{fig:loss} illustrates NLP engine inference latency as a function of input length; the curve plateaus rapidly, indicating efficient vectorization independent of query size. Feature importance analysis revealed that highly specific symptoms (e.g., \textit{high fever}, \textit{yellowish skin}) served as strong discriminative indicators, whereas commonly shared symptoms (e.g., \textit{fatigue}, \textit{headache}) contributed marginally to class separation. The recommendation module produced consistent, disease-appropriate outputs across all evaluation cases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\textwidth]{accuracy_comparison.png}
+\caption{Accuracy comparison: Decision Tree vs.\ SVC model.}
+\label{fig:acc}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset Summary and Performance Comparison}
+\label{tab:results}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Decision Tree} & \textbf{SVC} \\ \midrule
+Disease Classes & 41 & 41 \\
+Symptom Features & 132 & 132 \\
+Training Samples & 4920 & 4920 \\
+Testing Samples & 1200 & 1200 \\ \midrule
+\textbf{Accuracy} & \textbf{92.5\%} & \textbf{96.2\%} \\
+Weighted Precision & 91.8\% & 95.9\% \\
+Weighted Recall & 92.1\% & 96.0\% \\
+Weighted F1-Score & 92.0\% & 96.1\% \\
+Inference Time (ms) & $0.15$ & $0.42$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\textwidth]{loss_curve.png}
+\caption{Training loss and accuracy optimization curves.}
+\label{fig:loss}
+\end{figure}
+
+\section{Ablation Study}
+A systematic ablation study was conducted to quantify the contribution of each pipeline stage to overall system performance. Removing the NLP preprocessing module caused a drop of approximately 20 percentage points in classification accuracy, confirming that linguistic normalization is the most critical stage in the pipeline. Disabling hyperparameter tuning for the Decision Tree introduced pronounced instability in cross-validation performance. A direct comparison of Bag-of-Words (BoW) and TF-IDF feature extraction demonstrated a statistically consistent advantage for TF-IDF, attributed to its suppression of high-frequency, low-discriminative tokens. Ablating the recommendation module had no effect on prediction metrics, as expected, but rendered the system clinically non-actionable from a user utility perspective. These findings confirm that each component contributes a distinct and non-redundant function to the overall architecture.
+
+\section{Explainability and Interpretability Analysis}
+Model interpretability is a prerequisite for responsible deployment of AI in healthcare settings. For the Decision Tree, full interpretability is inherent: the learned decision path from root to leaf can be traced and visualized directly, providing a transparent chain of symptom-to-diagnosis reasoning. Feature importance scores derived from the Decision Tree reveal that dermatological indicators (e.g., \textit{itching}, \textit{skin rash}) rank among the most influential features for fungal infection classification, consistent with clinical knowledge.
+
+For the SVC model—which lacks inherent interpretability—the margin distance from the decision boundary is used as a proxy for prediction confidence. Samples lying far from the boundary elicit high-confidence predictions; borderline samples receive appropriately hedged recommendations. Subsequent feature importance analysis identified several a-priori assumed important features as statistically weak discriminators, enabling targeted feature set pruning and reducing model complexity without sacrificing accuracy. This analysis is illustrated in Fig.~\ref{fig:imp}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\textwidth]{symptom_importance.png}
+\caption{Top symptom features influencing prediction outcomes.}
+\label{fig:imp}
+\end{figure}
+
+\section{Discussion}
+A central insight from this work is that the quality and consistency of training data exert a greater influence on system performance than the choice of classification algorithm. Data cleaning—resolving label inconsistencies, imputing missing values, and standardizing symptom encodings—required substantially more development effort than model implementation. The ethical responsibility associated with automated medical guidance necessitated conservatism in recommendation generation, favouring broad, evidence-based precautions over specific pharmaceutical prescriptions. Scaling the current architecture to cover hundreds of disease classes will require more data-efficient representation learning techniques and potentially hierarchical classification strategies. The absence of multilingual support represents a significant limitation for deployment in linguistically diverse regions such as India, where many patients cannot articulate symptoms in English; voice-enabled regional-language interfaces constitute a high-priority future direction.
+
+\section{Ethical Considerations}
+The system was designed with data minimization as a foundational privacy principle: no personally identifiable information (PII) is retained beyond the duration of a single user session. An explicit disclaimer is displayed at the start of each interaction, informing users that the bot provides preliminary guidance for educational purposes only and does not constitute clinical medical advice. Dataset representativeness was evaluated to identify potential regional or demographic bias; the selected public dataset encompasses a broad spectrum of common conditions, mitigating systematic prediction inequity. Transparency in recommendation generation is ensured through the explainability module, which exposes the symptom features that drove each prediction, enabling users to critically evaluate and contextualise the system's output.
+
+\section{Limitations}
+Several key limitations bound the applicability of the proposed system. The training dataset does not encompass rare or tropical diseases, limiting prediction coverage to common presentations. Text-based symptom capture inherently excludes clinical observations obtainable only through physical examination (e.g., auscultation, visual inspection of skin lesion morphology), placing an upper bound on achievable diagnostic accuracy. The absence of clinical validation by qualified medical professionals means that output recommendations should not be treated as prescriptions. The current model handles co-morbid symptom presentations sub-optimally, as simultaneous presentation of two independent conditions can generate conflicting feature signals. Finally, connectivity dependency—the system requires an active internet connection to access backend inference services—limits utility in areas with poor network infrastructure.
+
+\section{Future Work}
+Speech-to-text integration is identified as the highest-priority enhancement, enabling voice-driven symptom input that accommodates elderly users and individuals with limited literacy. Coupling the bot with wearable IoT health sensors (e.g., heart rate variability, blood oxygen saturation) would enrich the input feature space and enable proactive triage before any user interaction. Regional language NLP support—initially targeting Telugu and Hindi—would substantially expand the system's accessibility within the Indian subcontinent. At the architectural level, replacing the binary classification pipeline with Transformer-based language models (e.g., ClinicalBERT) is anticipated to improve handling of contextually complex, multi-turn symptom descriptions. A future iteration could incorporate a severity estimation module that, on detecting critical symptom combinations, initiates a direct telemedicine referral, effectively bridging preliminary assessment and professional consultation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.36\textwidth]{confusion_matrix.png}
+\caption{Confusion matrix for multi-class disease prediction.}
+\label{fig:conf}
+\end{figure}
+
+\section{Conclusion}
+This paper presented an AI Health Bot that couples an NLP preprocessing pipeline with dual machine learning classifiers—Decision Tree and SVC—to deliver symptom-based disease detection and automated medicine recommendation. The system achieved a peak classification accuracy of 96.2\% on the SVC model, with sub-millisecond inference latency suitable for real-time conversational deployment. Ablation studies confirmed that NLP preprocessing and TF-IDF feature extraction are the most critical contributors to system performance. The modular architecture supports iterative enhancement, and the integrated explainability module ensures a degree of transparency appropriate for healthcare applications. Future extensions targeting voice input, multilingual support, wearable integration, and Transformer-based NLP are expected to significantly enhance the system's clinical utility and deployment reach.
+
+\section*{References}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

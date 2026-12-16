@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Features â€” HealthBot AI</title>
+  <meta name="description" content="Explore the core features of HealthBot AI: NLP engine, dual ML models, recommendation engine, and explainability."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><span class="pulse-dot"></span> HealthBot AI</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html">Features</a><a href="checker.html">Symptom Checker</a>
+    <a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle">ðŸŒ™</button>
+    <a href="checker.html"><button class="btn-nav">Try Now â†’</button></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page">
+  <section class="section" style="background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,153,255,0.12) 0%,transparent 70%),var(--bg-primary);padding-bottom:2rem;">
+    <div class="section-inner" style="text-align:center;max-width:680px;margin:0 auto;">
+      <div class="section-label">Platform Features</div>
+      <h1 class="section-title">Everything Built for Reliable Health Insights</h1>
+      <p class="section-sub" style="margin:0 auto;">Six core modules working in harmony to deliver sub-second, explainable, and responsible AI-driven disease detection.</p>
+    </div>
+  </section>
+
+  <!-- CORE FEATURES GRID -->
+  <section class="section" style="padding-top:1.5rem;">
+    <div class="section-inner">
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="card-icon">ðŸ”¤</div>
+          <h3>NLP Preprocessing Engine</h3>
+          <p>A multi-stage pipeline: tokenisation â†’ stop-word removal â†’ lemmatisation â†’ TF-IDF vectorisation. Normalises free-text input into a standardised 132-feature vector, handling synonym variation and morphological inflections automatically.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">ðŸŒ³</div>
+          <h3>Decision Tree Classifier</h3>
+          <p>An interpretable tree model trained on 4,920 records. Uses Information Gain to recursively partition the feature space. Achieves 92.5% accuracy with full prediction traceability â€” every decision path can be inspected.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">ðŸ§®</div>
+          <h3>Support Vector Classification</h3>
+          <p>An RBF-kernel SVC trained on the same dataset, achieving 96.2% accuracy. Identifies the optimal separating hyperplane in a high-dimensional symptom space. Selected when confidence exceeds the Decision Tree.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">ðŸ’Š</div>
+          <h3>Recommendation Engine</h3>
+          <p>Maps each predicted disease to a curated database of medicines, dietary precautions, and lifestyle advisories. Outputs are conservative and evidence-aligned â€” prioritising safety over specificity for OTC contexts.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">ðŸ”</div>
+          <h3>Explainability Module</h3>
+          <p>Exposes the top symptom features that influenced each prediction, enabling users to critically evaluate the AI's reasoning. Feature importance scores are derived directly from the Decision Tree's split history and SVC margin distances.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">ðŸ”’</div>
+          <h3>Privacy-First Architecture</h3>
+          <p>No personally identifiable information (PII) is collected or persisted. Each session is stateless â€” symptom data exists only in memory for the duration of a single request. Ethical AI principles guide all design decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MODEL COMPARISON TABLE -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">Model Benchmarks</div>
+        <h2 class="section-title">Decision Tree vs. SVC â€” Side by Side</h2>
+      </div>
+      <div class="card reveal" style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border);">
+              <th style="text-align:left;padding:12px 16px;color:var(--text-secondary);font-weight:600;">Metric</th>
+              <th style="text-align:center;padding:12px 16px;color:var(--text-secondary);font-weight:600;">Decision Tree</th>
+              <th style="text-align:center;padding:12px 16px;color:var(--accent);font-weight:600;">SVC â˜…</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 16px;">Accuracy</td>
+              <td style="text-align:center;padding:12px 16px;">92.5%</td>
+              <td style="text-align:center;padding:12px 16px;color:var(--accent);font-weight:700;">96.2%</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 16px;">Weighted Precision</td>
+              <td style="text-align:center;padding:12px 16px;">91.8%</td>
+              <td style="text-align:center;padding:12px 16px;color:var(--accent);font-weight:700;">95.9%</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 16px;">Weighted Recall</td>
+              <td style="text-align:center;padding:12px 16px;">92.1%</td>
+              <td style="text-align:center;padding:12px 16px;color:var(--accent);font-weight:700;">96.0%</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 16px;">Weighted F1-Score</td>
+              <td style="text-align:center;padding:12px 16px;">92.0%</td>
+              <td style="text-align:center;padding:12px 16px;color:var(--accent);font-weight:700;">96.1%</td>
+            </tr>
+            <tr>
+              <td style="padding:12px 16px;">Inference Time</td>
+              <td style="text-align:center;padding:12px 16px;">0.15 ms</td>
+              <td style="text-align:center;padding:12px 16px;">0.42 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="section-inner">
+      <div class="reveal">
+        <h2 class="section-title">Ready to Try It?</h2>
+        <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Select your symptoms and get an AI-powered health insight in seconds.</p>
+        <a href="checker.html"><button class="btn-primary">ðŸ©º Open Symptom Checker</button></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Â© 2026 <span>HealthBot AI</span> â€” Mohan Babu University, Dept. of CSE</p>
+  </footer>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About â€” HealthBot AI</title>
+  <meta name="description" content="Learn about the AI Health Bot project, its purpose, methodology, and the team behind it."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><span class="pulse-dot"></span> HealthBot AI</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html">Features</a><a href="checker.html">Symptom Checker</a>
+    <a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle">ðŸŒ™</button>
+    <a href="checker.html"><button class="btn-nav">Try Now â†’</button></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page">
+  <!-- PAGE HERO -->
+  <section class="section" style="background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,212,170,0.12) 0%,transparent 70%),var(--bg-primary);padding-bottom:2rem;">
+    <div class="section-inner" style="text-align:center;max-width:680px;margin:0 auto;">
+      <div class="section-label">About the Project</div>
+      <h1 class="section-title">Bridging the Healthcare Access Gap with AI</h1>
+      <p class="section-sub" style="margin:0 auto;">An academic and practical research initiative from the Dept. of CSE, Mohan Babu University â€” turning symptom descriptions into actionable clinical guidance through NLP and machine learning.</p>
+    </div>
+  </section>
+
+  <!-- PROBLEM & SOLUTION -->
+  <section class="section" style="padding-top:1rem;">
+    <div class="section-inner">
+      <div class="two-col reveal">
+        <div>
+          <div class="section-label">The Problem</div>
+          <h2 class="section-title" style="font-size:1.8rem;">Healthcare Is Not Always Accessible</h2>
+          <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:1rem;">Millions of people â€” particularly in rural and semi-urban regions â€” lack immediate access to qualified medical professionals. Consultation costs, geographic barriers, and physician shortages leave patients relying on unverified web searches that frequently cause anxiety rather than clarity.</p>
+          <p style="color:var(--text-secondary);line-height:1.7;">Delayed diagnosis directly worsens outcomes for treatable conditions. There is a critical need for a reliable, scalable, always-available preliminary diagnostic tool.</p>
+        </div>
+        <div>
+          <div class="section-label">Our Solution</div>
+          <h2 class="section-title" style="font-size:1.8rem;">An AI-Driven Preliminary Health Bot</h2>
+          <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:1rem;">HealthBot AI accepts free-text symptom descriptions, processes them through a multi-stage NLP pipeline, and runs them through trained Decision Tree and SVC classifiers to produce a disease prediction with confidence scoring.</p>
+          <p style="color:var(--text-secondary);line-height:1.7;">A curated recommendation engine then delivers disease-appropriate medicines, dietary precautions, and lifestyle advisories â€” all in under a second.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ARCHITECTURE PIPELINE -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">Technical Pipeline</div>
+        <h2 class="section-title">How the System Processes Your Input</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <h4>ðŸ”¤ Stage 1 â€” Tokenisation &amp; Cleaning</h4>
+          <p>Raw user input is split into tokens. Stop-words (e.g., "the", "is") and punctuation are removed. This reduces noise in the feature space and focuses the classifier on semantically meaningful terms.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>ðŸ“š Stage 2 â€” Lemmatisation</h4>
+          <p>Inflected forms are reduced to canonical base forms (e.g., "feverish" â†’ "fever"). This ensures morphological variants of the same symptom are treated as identical during feature matching.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>ðŸ“Š Stage 3 â€” TF-IDF Feature Extraction</h4>
+          <p>Each cleaned token is matched against a master vocabulary of 132 symptoms. Term Frequencyâ€“Inverse Document Frequency weighting down-weights high-frequency, low-discriminative tokens, producing a rich feature vector.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>ðŸ§  Stage 4 â€” Dual-Model Inference</h4>
+          <p>Both the Decision Tree and SVC models predict the disease class independently. The Prediction Engine compares confidence scores and selects the higher-certainty result as the final output.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>ðŸ’Š Stage 5 â€” Recommendation Lookup</h4>
+          <p>The predicted disease label triggers a lookup in the curated recommendation database, returning medicines, precautions, and dietary advisories aligned with established medical guidelines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DATASET -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">Dataset</div>
+        <h2 class="section-title">Training Data at a Glance</h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2.5rem;font-family:var(--font-head);font-weight:800;color:var(--accent);">41</div>
+          <div style="color:var(--text-secondary);font-size:0.9rem;">Disease Classes</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2.5rem;font-family:var(--font-head);font-weight:800;color:var(--accent);">132</div>
+          <div style="color:var(--text-secondary);font-size:0.9rem;">Symptom Features</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2.5rem;font-family:var(--font-head);font-weight:800;color:var(--accent);">6,120</div>
+          <div style="color:var(--text-secondary);font-size:0.9rem;">Total Records</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">The Team</div>
+        <h2 class="section-title">Researchers &amp; Developers</h2>
+        <p class="section-sub">Department of Computer Science &amp; Engineering, Mohan Babu University, Tirupati, India.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="team-avatar">NS</div>
+          <div class="team-name">Dr. N.V. Chinna Samy</div>
+          <div class="team-role">Professor &amp; Project Guide</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">A</div>
+          <div class="team-name">N D Adithya</div>
+          <div class="team-role">UG Scholar</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">R</div>
+          <div class="team-name">Noorbash Shaik Rasheed</div>
+          <div class="team-role">UG Scholar</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">S</div>
+          <div class="team-name">Manukonda Satyanarayana Reddy</div>
+          <div class="team-role">UG Scholar</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">M</div>
+          <div class="team-name">Manoj Nasina</div>
+          <div class="team-role">UG Scholar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Â© 2026 <span>HealthBot AI</span> â€” Mohan Babu University, Dept. of CSE</p>
+  </footer>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
+

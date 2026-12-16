@@ -1,0 +1,23 @@
+{
+  "decision_tree": {
+    "accuracy": 86.83,
+    "precision": 86.13,
+    "recall": 86.43,
+    "f1": 86.33,
+    "inference_ms": 0.15
+  },
+  "svc": {
+    "accuracy": 96.67,
+    "precision": 96.37,
+    "recall": 96.47,
+    "f1": 96.57,
+    "inference_ms": 0.42
+  },
+  "dataset": {
+    "total_records": 6150,
+    "train_samples": 4920,
+    "test_samples": 1230,
+    "disease_classes": 41,
+    "symptom_features": 130
+  }
+}

@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact â€” HealthBot AI</title>
+  <meta name="description" content="Contact the HealthBot AI team at Mohan Babu University. Send us your feedback or support queries."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><span class="pulse-dot"></span> HealthBot AI</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html">Features</a><a href="checker.html">Symptom Checker</a>
+    <a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle">ðŸŒ™</button>
+    <a href="checker.html"><button class="btn-nav">Try Now â†’</button></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page">
+  <section class="section" style="background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(0,212,170,0.10) 0%,transparent 70%),var(--bg-primary);padding-bottom:1rem;">
+    <div class="section-inner" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label">Get in Touch</div>
+      <h1 class="section-title">Contact &amp; Support</h1>
+      <p class="section-sub" style="margin:0 auto;">Have feedback, a question, or want to collaborate? Reach out to the HealthBot AI team at Mohan Babu University.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1.5rem;">
+    <div class="section-inner">
+      <div class="two-col" style="align-items:start;">
+
+        <!-- CONTACT FORM -->
+        <div class="card reveal">
+          <h2 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:1.5rem;">Send a Message</h2>
+          <form id="contactForm">
+            <div class="grid-2" style="gap:1rem;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="Lakshman" required/>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Doe"/>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" required/>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject">
+                <option value="">Select a topicâ€¦</option>
+                <option>General Feedback</option>
+                <option>Technical Issue</option>
+                <option>Research Collaboration</option>
+                <option>Academic Enquiry</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Describe your query or feedbackâ€¦" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Send Message â†’</button>
+          </form>
+        </div>
+
+        <!-- INFO CARDS -->
+        <div style="display:flex;flex-direction:column;gap:1.2rem;">
+          <div class="card reveal">
+            <div class="card-icon">ðŸ›ï¸</div>
+            <h3>Institution</h3>
+            <p>Department of Computer Science &amp; Engineering<br/>Mohan Babu University, Tirupati, Andhra Pradesh, India</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">ðŸ‘¨â€ðŸ«</div>
+            <h3>Project Guide</h3>
+            <p>Dr. N.V. Chinna Samy<br/>Professor, Dept. of CSE<br/>
+              <a href="mailto:chinnasamy300578@gmail.com" style="color:var(--accent);">chinnasamy300578@gmail.com</a>
+            </p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">ðŸ‘¨â€ðŸ’»</div>
+            <h3>Development Team</h3>
+            <p style="line-height:2;">
+              <a href="mailto:adithya02030@gmail.com" style="color:var(--accent);display:block;">adithya02030@gmail.com</a>
+              <a href="mailto:rasheednsk0@gmail.com" style="color:var(--accent);display:block;">rasheednsk0@gmail.com</a>
+              <a href="mailto:satyamanukonda1214@gmail.com" style="color:var(--accent);display:block;">satyamanukonda1214@gmail.com</a>
+              <a href="mailto:manojnasina90@gmail.com" style="color:var(--accent);display:block;">manojnasina90@gmail.com</a>
+            </p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon">âš ï¸</div>
+            <h3>Medical Disclaimer</h3>
+            <p>This platform is for educational and research purposes only. Predictions are not a substitute for professional clinical consultation.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Â© 2026 <span>HealthBot AI</span> â€” Mohan Babu University, Dept. of CSE &nbsp;|&nbsp; Built with â¤ï¸ using NLP + ML</p>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('firstName').value;
+    showToast(`Thanks ${name}! Your message has been sent. âœ…`);
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
+
